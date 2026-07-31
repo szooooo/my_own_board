@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+    <h1 th:text="${post.title}"></h1>
+    <p th:text="${post.content}"></p>
+    <a th:href="@{/list}">목록</a>
+    <a th:href="@{/update/{id}(id=${post.id})}">수정</a>
+    <form th:action="@{/delete/{id}(id=${post.id})}" method = "post">
+        <button type = "submit">삭제</button>
+    </form>
+</body>
+</html>
