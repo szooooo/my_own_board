@@ -1,11 +1,14 @@
 package org.mysite.my_own_board;
 
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @RestController
@@ -20,21 +23,23 @@ public class HomeController {
     @GetMapping("/list")
     public List<Post> list() {
         List<Post> posts = postRepository.findAll();
-
         return posts;
     }
 
 
     @PostMapping("/create")
-    public Post create(@RequestBody Post post) {
+    public ResponseEntity<Post> create(@RequestBody Post post,
+                                 HttpSession session) {
+        if(session.getAttribute("loginUser") == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
         postRepository.save(post);
-        return post;
+        return ResponseEntity.ok(post);
     }
 
     @GetMapping("/detail/{id}")
     public Post detail(@PathVariable Long id) {
         Post post = postRepository.findById(id).orElseThrow();
-
         return post;
     }
 
