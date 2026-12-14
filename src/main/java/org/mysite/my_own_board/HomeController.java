@@ -1,5 +1,6 @@
 package org.mysite.my_own_board;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,10 +28,20 @@ public class HomeController {
     }
 
 
+//    @PostMapping("/create")
+//    public ResponseEntity<Post> create(@RequestBody Post post,
+//                                 HttpSession session) {
+//        if(session.getAttribute("loginUser") == null) {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+//        }
+//        postRepository.save(post);
+//        return ResponseEntity.ok(post);
+//    }
+
     @PostMapping("/create")
     public ResponseEntity<Post> create(@RequestBody Post post,
-                                 HttpSession session) {
-        if(session.getAttribute("loginUser") == null) {
+                                       HttpServletRequest request) {
+        if(request.getAttribute("loginUser") == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         postRepository.save(post);

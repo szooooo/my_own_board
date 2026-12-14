@@ -1,0 +1,27 @@
+### 로그인 없이 글쓰기 시도 (401 나와야 정상)
+POST http://localhost:8080/create
+Content-Type: application/json
+
+{
+  "title": "토큰 없이 쓴 글",
+  "content": "저장되면 안 됨"
+}
+
+### 로그인 (토큰 발급받기)
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "seungjin",
+  "password": "1234"
+}
+
+### 로그인 응답에서 받은 토큰을 아래에 붙여넣고 테스트
+POST http://localhost:8080/create
+Content-Type: application/json
+Authorization: Bearer 여기에_토큰_붙여넣기
+
+{
+  "title": "토큰으로 쓴 글",
+  "content": "저장돼야 함"
+}

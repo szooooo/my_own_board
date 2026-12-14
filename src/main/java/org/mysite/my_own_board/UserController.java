@@ -14,11 +14,13 @@ public class UserController {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
 
-    public UserController(UserRepository userRepository,PasswordEncoder passwordEncoder) {
+    public UserController(UserRepository userRepository,PasswordEncoder passwordEncoder, JwtUtil jwtUtil) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping("/signup")
@@ -33,14 +35,26 @@ public class UserController {
         return user;
     }
 
+//    @PostMapping("/login")
+//    public ResponseEntity<User> login(@RequestBody User loginRequest, HttpSession session) {
+//        User user = userRepository.findByUsername(loginRequest.getUsername());
+//
+//        if(user != null &&passwordEncoder.matches(loginRequest.getPassword(),  user.getPassword())) {
+//            session.setAttribute("loginUser", user.getUsername());
+//            user.setPassword(null);
+//            return ResponseEntity.ok(user);
+//        } else {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+//        }
+//    }
+
     @PostMapping("/login")
-    public ResponseEntity<User> login(@RequestBody User loginRequest, HttpSession session) {
+    public ResponseEntity<String> login(@RequestBody User loginRequest) {
         User user = userRepository.findByUsername(loginRequest.getUsername());
 
         if(user != null &&passwordEncoder.matches(loginRequest.getPassword(),  user.getPassword())) {
-            session.setAttribute("loginUser", user.getUsername());
-            user.setPassword(null);
-            return ResponseEntity.ok(user);
+            String token = jwtUtil.createToken(user.getUsername());
+            return ResponseEntity.ok(token);
         } else {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
